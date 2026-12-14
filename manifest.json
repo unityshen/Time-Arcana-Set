@@ -1,0 +1,11 @@
+{
+  "name": "Time_Arcana_Set",
+  "version_number": "2.0.0",
+  "website_url": "",
+  "description": "2.0 | Wear the Medal of Time to unlock a hidden fourth act. Free the Council and duel Father Time on a shattered clock. Includes 18 arcana, 19 relics and 4 outfits.",
+  "dependencies": [
+    "Modding_Council-BepInExPack_of_Legend-5.4.2100",
+    "Modding_Council-HookGenPatcher-1.2.1",
+    "RandomlyAwesome-LegendAPI-2.2.1"
+  ]
+}

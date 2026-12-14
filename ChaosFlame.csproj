@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>ChaosFlame</AssemblyName>
+    <Version>2.0.0</Version>
+    <DefineConstants Condition="'$(Configuration)' == 'Testing'">$(DefineConstants);ELDER_TEST</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <DefaultItemExcludes>$(DefaultItemExcludes);installer\**</DefaultItemExcludes>
+    <GamePath Condition="'$(GamePath)' == '' and '$(WOL_GAME_PATH)' != ''">$(WOL_GAME_PATH)</GamePath>
+    <GamePath Condition="'$(GamePath)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Wizard of Legend</GamePath>
+    <BepInExPath Condition="'$(BepInExPath)' == '' and '$(WOL_BEPINEX_PATH)' != ''">$(WOL_BEPINEX_PATH)</BepInExPath>
+    <ManagedPath>$(GamePath)\WizardOfLegend_Data\Managed</ManagedPath>
+    <BepInExPath Condition="'$(BepInExPath)' == '' and Exists('$(GamePath)\BepInEx\core\BepInEx.dll')">$(GamePath)\BepInEx</BepInExPath>
+    <BepInExPath Condition="'$(BepInExPath)' == '' and Exists('$(APPDATA)\r2modmanPlus-local\WizardOfLegend\profiles\Default\BepInEx\core\BepInEx.dll')">$(APPDATA)\r2modmanPlus-local\WizardOfLegend\profiles\Default\BepInEx</BepInExPath>
+    <BepInExPath Condition="'$(BepInExPath)' == ''">$(GamePath)\BepInEx</BepInExPath>
+    <LegendApiDll Condition="'$(LegendApiDll)' == '' and Exists('$(BepInExPath)\plugins\LegendAPI\LegendApi.dll')">$(BepInExPath)\plugins\LegendAPI\LegendApi.dll</LegendApiDll>
+    <LegendApiDll Condition="'$(LegendApiDll)' == '' and Exists('$(BepInExPath)\plugins\RandomlyAwesome-LegendAPI\LegendApi.dll')">$(BepInExPath)\plugins\RandomlyAwesome-LegendAPI\LegendApi.dll</LegendApiDll>
+    <LegendApiDll Condition="'$(LegendApiDll)' == ''">$(BepInExPath)\plugins\LegendAPI\LegendApi.dll</LegendApiDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Exclude="Art\Trial_Elder.png" Include="Art\*_16x16.png;Art\Trial_*.png;Art\LastDial.png"><LogicalName>ChaosFlame.Art.%(Filename)%(Extension)</LogicalName></EmbeddedResource>
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedPath)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Rewired_Core" HintPath="$(ManagedPath)\Rewired_Core.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(ManagedPath)\UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(ManagedPath)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="BepInEx" HintPath="$(BepInExPath)\core\BepInEx.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(BepInExPath)\core\0Harmony.dll" Private="false" />
+    <Reference Include="LegendApi" HintPath="$(LegendApiDll)" Private="false" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <Target Name="ValidateModDependencies" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ManagedPath)\Assembly-CSharp.dll')" Text="Set GamePath or WOL_GAME_PATH to the Wizard of Legend installation. See BUILDING.md." />
+    <Error Condition="!Exists('$(BepInExPath)\core\BepInEx.dll') Or !Exists('$(BepInExPath)\core\0Harmony.dll')" Text="Set BepInExPath or WOL_BEPINEX_PATH to the profile's BepInEx directory. See BUILDING.md." />
+    <Error Condition="!Exists('$(LegendApiDll)')" Text="Install LegendAPI in the selected profile, or pass -p:LegendApiDll=... to dotnet build." />
+    <Error Condition="!Exists('Art\LastDial.png') Or !Exists('Art\Trial_Sun.png')" Text="Missing embedded artwork. Check out the Art directory from this release." />
+  </Target>
+</Project>

@@ -1,0 +1,30 @@
+# Local builds and editors
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.pdb
+*.dll
+*.exe
+__pycache__/
+*.pyc
+Art/Trial_Elder.png
+# Packages and private machine state
+*.zip
+*.log
+*.bak
+*.cfg
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+BepInEx/
+WizardOfLegend_Data/
+ChaosFlame.ModSaves/
+artifacts/
+.DS_Store
+Thumbs.db
